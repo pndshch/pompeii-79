@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#1a0e07">
+<title>ポンペイ 79 — Pompeii 79</title>
+<meta name="description" content="79年10月24日、ヴェスヴィオ噴火の18時間を生きる。プリニウスの手紙と考古学にもとづく6つの選択。3分の史実体験。">
+<meta property="og:title" content="ポンペイ 79">
+<meta property="og:description" content="ヴェスヴィオ、18時間。あなたは何を選ぶか。">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overflow:hidden;height:100%;width:100%;-webkit-user-select:none;user-select:none}
+body{
+  background:#0d0805;
+  color:#f3e3b8;
+  font-family:'Hiragino Mincho ProN','Yu Mincho','Times New Roman',serif;
+  position:fixed;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-feature-settings:"palt";
+}
+#stage{
+  position:relative;
+  width:min(100vw,540px);
+  height:100vh;max-height:100vh;
+  overflow:hidden;
+  background:#0d0805;
+}
+
+/* — sky / scene background — */
+#sky{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#5a7c9c 0%,#a8a098 45%,#c8b896 70%,#8a7060 100%);
+  transition:background 1.4s ease;
+  z-index:1;
+}
+#sky.h2{background:linear-gradient(180deg,#7a7470 0%,#8a7060 45%,#6a4030 70%,#3a2010 100%)}
+#sky.h3{background:linear-gradient(180deg,#5a4838 0%,#4a3020 45%,#3a1808 70%,#1a0805 100%)}
+#sky.h4{background:linear-gradient(180deg,#2a1a10 0%,#1a0a05 50%,#0a0503 100%)}
+#sky.h5{background:linear-gradient(180deg,#3a0808 0%,#2a0808 30%,#0d0503 100%)}
+#sky.h6{background:linear-gradient(180deg,#6a0a0a 0%,#3a0808 40%,#1a0505 100%);animation:flicker 0.8s ease-in-out infinite alternate}
+@keyframes flicker{from{filter:brightness(1)}to{filter:brightness(1.25)}}
+
+/* — Vesuvius silhouette — */
+#vesuvius{
+  position:absolute;top:18%;left:0;right:0;height:34%;
+  z-index:2;pointer-events:none;
+}
+#vesuvius svg{width:100%;height:100%;display:block}
+
+/* — Pompeii town silhouette — */
+#town{
+  position:absolute;bottom:0;left:0;right:0;height:24%;
+  background:linear-gradient(180deg,transparent,rgba(20,10,5,0.35));
+  z-index:3;pointer-events:none;
+}
+#town svg{position:absolute;bottom:0;width:100%;height:100%;display:block}
+
+/* — pumice / ash fall — */
+#fall{
+  position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;
+}
+.flake{
+  position:absolute;top:-20px;border-radius:50%;
+  animation:fall linear infinite;
+  will-change:transform;
+}
+@keyframes fall{
+  to{transform:translateY(110vh)}
+}
+
+/* — language switch — */
+.lang{
+  position:absolute;top:max(env(safe-area-inset-top,0px),10px);right:12px;
+  display:flex;gap:2px;background:rgba(20,12,6,.78);border:1px solid #6b4a26;
+  border-radius:6px;padding:2px;z-index:50;
+}
+.lang button{
+  background:none;border:none;color:#a78b58;font-size:11px;font-weight:700;
+  letter-spacing:.5px;padding:4px 9px;border-radius:4px;cursor:pointer;
+  font-family:inherit;
+}
+.lang button.on{background:#d4af37;color:#1a0e07}
+
+/* — scenes — */
+.scene{
+  position:absolute;inset:0;z-index:10;
+  display:none;flex-direction:column;
+  padding:max(env(safe-area-inset-top,0px),22px) 18px max(env(safe-area-inset-bottom,0px),18px);
+  animation:fade .45s ease;
+}
+.scene.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* — title — */
+#title{
+  justify-content:center;align-items:center;text-align:center;
+  background:#0d0805;
+  background-image:radial-gradient(ellipse 90% 70% at 50% 30%,rgba(120,55,25,0.55) 0%,rgba(40,18,8,0.95) 50%,#0d0805 100%);
+}
+#title .t-stone{z-index:2;position:relative}
+#title .t-title,#title .t-sub,#title .t-desc,#title .t-btn,#title .t-foot,#title .t-year{
+  position:relative;z-index:2;
+}
+.t-year{
+  font-size:12px;letter-spacing:8px;color:#d4af37;margin-bottom:14px;
+  font-weight:600;font-family:'Cinzel','Times New Roman',serif;
+}
+.t-stone{
+  width:120px;height:144px;margin:0 auto 22px;position:relative;
+  background:linear-gradient(135deg,#3a2814 0%,#1a0e07 100%);
+  border-radius:50% 50% 14px 14px/30% 30% 14px 14px;
+  box-shadow:inset 0 6px 18px rgba(0,0,0,.6),0 8px 28px rgba(0,0,0,.7);
+  overflow:hidden;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:6px;
+}
+.t-stone::before{
+  content:"";position:absolute;top:30%;left:50%;width:18px;height:14px;
+  background:radial-gradient(ellipse,#ff6b1a,#cc2200 70%,transparent);
+  transform:translateX(-50%);
+  border-radius:50% 50% 30% 30%;
+  box-shadow:0 0 18px #ff8a3a,0 -4px 12px #ffb060;
+  animation:glow 1.4s ease-in-out infinite alternate;
+}
+@keyframes glow{from{opacity:.7}to{opacity:1;box-shadow:0 0 26px #ff8a3a,0 -8px 18px #ffb060}}
+.t-stone::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:60%;
+  background:radial-gradient(ellipse at 50% 0%,rgba(80,30,10,0.7) 0%,transparent 60%);
+}
+.t-title{
+  font-size:38px;font-weight:900;letter-spacing:1px;
+  color:#f3e3b8;margin-bottom:6px;line-height:1.05;
+}
+.t-sub{font-size:15px;color:#d4af37;margin-bottom:24px;letter-spacing:2px}
+.t-desc{font-size:12.5px;line-height:1.85;color:#c9b894;max-width:320px;margin:0 auto 28px;padding:0 8px}
+.t-desc strong{color:#ffd479;font-weight:700}
+.t-btn{
+  background:linear-gradient(180deg,#d4af37 0%,#a07820 100%);
+  color:#1a0e07;border:none;border-radius:4px;
+  padding:14px 40px;font-size:15px;font-weight:900;
+  letter-spacing:3px;cursor:pointer;font-family:inherit;
+  box-shadow:0 4px 14px rgba(0,0,0,0.5);
+}
+.t-btn:active{transform:translateY(1px)}
+.t-foot{font-size:10.5px;color:#6b5530;margin-top:20px;letter-spacing:1px;line-height:1.6}
+
+/* — round scenes — */
+#round{justify-content:flex-end}
+.r-time{
+  background:rgba(13,8,5,0.78);border:1px solid #6b4a26;
+  padding:6px 14px;border-radius:4px;
+  align-self:center;margin-top:12px;
+  font-size:11px;letter-spacing:3px;color:#d4af37;font-weight:700;
+}
+.r-narration{
+  background:rgba(13,8,5,0.88);
+  backdrop-filter:blur(6px);
+  border-top:1px solid #6b4a26;
+  border-radius:8px 8px 0 0;
+  padding:18px 18px 14px;
+  margin:auto -18px 0;
+  font-size:13.5px;line-height:1.78;color:#f3e3b8;
+  max-height:46vh;overflow-y:auto;
+}
+.r-narration strong{color:#ffd479;font-weight:700}
+.r-narration em{color:#a78b58;font-style:italic}
+.r-choices{
+  background:rgba(13,8,5,0.94);
+  padding:6px 0 max(env(safe-area-inset-bottom,8px),12px);
+  margin:0 -18px;
+  display:flex;flex-direction:column;gap:7px;
+}
+.r-choice{
+  background:rgba(40,28,14,0.85);
+  border:1px solid #6b4a26;
+  border-left:3px solid #d4af37;
+  color:#f3e3b8;
+  padding:11px 14px;margin:0 14px;
+  font-size:13px;line-height:1.5;
+  text-align:left;cursor:pointer;
+  font-family:inherit;border-radius:3px;
+  transition:all .15s ease;
+}
+.r-choice:active{background:rgba(80,50,20,0.95);transform:translateX(2px)}
+.r-choice .arrow{color:#d4af37;font-weight:900;margin-right:6px}
+
+/* — feedback panel — */
+#feedback{
+  display:none;flex-direction:column;justify-content:center;align-items:center;
+  background:#0d0805;
+  background-image:linear-gradient(180deg,rgba(60,30,15,0.4) 0%,rgba(13,8,5,0.98) 60%);
+  text-align:center;padding:40px 24px;
+}
+#feedback.on{display:flex}
+.fb-result{
+  font-size:14px;font-weight:900;letter-spacing:3px;
+  color:#d4af37;margin-bottom:18px;text-transform:uppercase;
+}
+.fb-text{
+  font-size:13.5px;line-height:1.85;color:#f3e3b8;
+  max-width:340px;margin:0 auto 24px;
+}
+.fb-text strong{color:#ffd479}
+.fb-text em{color:#a78b58;font-style:italic}
+.fb-icon{font-size:46px;margin-bottom:12px}
+.fb-cont{
+  background:transparent;color:#d4af37;border:1px solid #d4af37;
+  padding:10px 28px;font-size:12px;letter-spacing:3px;font-weight:700;
+  border-radius:4px;cursor:pointer;font-family:inherit;
+}
+.fb-cont:active{background:#d4af37;color:#1a0e07}
+
+/* — ending — */
+#ending{
+  justify-content:center;align-items:center;text-align:center;
+  background:#0d0805;
+  background-image:radial-gradient(ellipse at top,rgba(80,40,20,0.55) 0%,rgba(13,8,5,0.98) 60%,#0d0805 100%);
+  padding:24px 20px !important;
+  overflow-y:auto;
+}
+.e-wrap{max-width:380px;width:100%;margin:auto 0}
+.e-icon{font-size:54px;margin-bottom:8px}
+.e-title{
+  font-size:24px;font-weight:900;letter-spacing:1px;
+  color:#ffd479;margin-bottom:6px;line-height:1.2;
+}
+.e-sub{font-size:12px;color:#a78b58;margin-bottom:18px;letter-spacing:2px}
+.e-stars{font-size:22px;letter-spacing:6px;color:#d4af37;margin-bottom:18px}
+.e-body{
+  font-size:12.5px;line-height:1.9;color:#e8d8b0;
+  text-align:left;background:rgba(20,12,6,0.85);
+  padding:14px 16px;border-radius:6px;border-left:3px solid #d4af37;
+  margin-bottom:14px;backdrop-filter:blur(2px);
+}
+.e-body strong{color:#ffd479;font-weight:700}
+.e-body em{color:#a78b58;font-style:italic}
+.e-quote{
+  font-size:11.5px;line-height:1.85;color:#a78b58;font-style:italic;
+  padding:10px 14px;border-top:1px solid #4a3a20;border-bottom:1px solid #4a3a20;
+  margin-bottom:18px;
+}
+.e-quote .cite{display:block;color:#6b5530;font-style:normal;margin-top:4px;font-size:10px;letter-spacing:1px}
+.e-btn{
+  background:transparent;color:#d4af37;border:1px solid #d4af37;
+  padding:11px 32px;font-size:12px;letter-spacing:3px;font-weight:700;
+  border-radius:4px;cursor:pointer;font-family:inherit;margin:6px 4px;
+}
+.e-btn:active{background:#d4af37;color:#1a0e07}
+
+/* — vignette — */
+#vignette{
+  position:absolute;inset:0;z-index:9;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,0.5) 100%);
+}
+
+/* — small screens — */
+@media (max-height:640px){
+  .t-title{font-size:32px}
+  .t-stone{width:96px;height:118px;margin-bottom:14px}
+  .t-desc{font-size:12px;margin-bottom:20px}
+  .r-narration{font-size:12.5px;max-height:42vh}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="sky"></div>
+  <div id="vesuvius">
+    <svg viewBox="0 0 540 200" preserveAspectRatio="xMidYMid slice">
+      <!-- ash column -->
+      <ellipse id="ashColumn" cx="270" cy="-40" rx="20" ry="80" fill="#1a0a05" opacity="0"/>
+      <ellipse id="ashTop" cx="270" cy="-30" rx="80" ry="50" fill="#2a1a0a" opacity="0"/>
+      <!-- mountain -->
+      <path d="M 0 200 L 0 160 L 140 160 L 220 80 L 260 90 L 300 70 L 340 95 L 400 160 L 540 160 L 540 200 Z"
+            fill="#2a1a0a" stroke="#4a3020" stroke-width="1"/>
+      <!-- crater glow -->
+      <circle id="crater" cx="270" cy="80" r="14" fill="#ff4400" opacity="0"/>
+    </svg>
+  </div>
+  <div id="town">
+    <svg viewBox="0 0 540 130" preserveAspectRatio="xMidYMax slice">
+      <!-- ground -->
+      <rect x="0" y="100" width="540" height="30" fill="#3a2a1a"/>
+      <!-- buildings -->
+      <g fill="#2a1808" stroke="#1a0e05" stroke-width="0.8">
+        <rect x="20" y="70" width="50" height="40"/>
+        <polygon points="20,70 45,55 70,70"/>
+        <rect x="78" y="60" width="60" height="50"/>
+        <polygon points="78,60 108,42 138,60"/>
+        <rect x="146" y="75" width="40" height="35"/>
+        <polygon points="146,75 166,62 186,75"/>
+        <rect x="194" y="55" width="80" height="55"/>
+        <polygon points="194,55 234,38 274,55"/>
+        <rect x="282" y="68" width="55" height="42"/>
+        <polygon points="282,68 309,54 337,68"/>
+        <!-- columns of forum -->
+        <rect x="350" y="60" width="6" height="50"/>
+        <rect x="362" y="60" width="6" height="50"/>
+        <rect x="374" y="60" width="6" height="50"/>
+        <rect x="386" y="60" width="6" height="50"/>
+        <rect x="346" y="56" width="50" height="6"/>
+        <polygon points="346,56 371,42 396,56"/>
+        <rect x="408" y="72" width="44" height="38"/>
+        <polygon points="408,72 430,60 452,72"/>
+        <rect x="460" y="64" width="55" height="46"/>
+        <polygon points="460,64 487,50 515,64"/>
+      </g>
+      <!-- windows (lit early, dark later) -->
+      <g id="windows" fill="#ffd479">
+        <rect x="32" y="82" width="6" height="8"/>
+        <rect x="50" y="82" width="6" height="8"/>
+        <rect x="92" y="76" width="7" height="9"/>
+        <rect x="116" y="76" width="7" height="9"/>
+        <rect x="208" y="72" width="8" height="10"/>
+        <rect x="240" y="72" width="8" height="10"/>
+        <rect x="296" y="80" width="7" height="9"/>
+        <rect x="320" y="80" width="7" height="9"/>
+        <rect x="418" y="84" width="7" height="9"/>
+        <rect x="472" y="78" width="8" height="10"/>
+        <rect x="494" y="78" width="8" height="10"/>
+      </g>
+    </svg>
+  </div>
+  <div id="fall"></div>
+  <div id="vignette"></div>
+
+  <div class="lang" id="lang">
+    <button data-lang="ja" class="on">JA</button>
+    <button data-lang="en">EN</button>
+  </div>
+
+  <!-- TITLE -->
+  <div class="scene on" id="title">
+    <div class="t-year" data-ja="A.D. LXXIX" data-en="A.D. LXXIX">A.D. LXXIX</div>
+    <div class="t-stone"></div>
+    <h1 class="t-title" data-ja="ポンペイ 79" data-en="Pompeii 79">ポンペイ 79</h1>
+    <div class="t-sub" data-ja="ヴェスヴィオ、18時間" data-en="Vesuvius, 18 hours">ヴェスヴィオ、18時間</div>
+    <p class="t-desc" data-ja="<strong>79年10月24日</strong>、午後1時。あなたは港町ポンペイの市民。<strong>ヴェスヴィオ山</strong>の頂きから、もくもくと黒い柱が立ちのぼる。やがて軽石が雨のように降りはじめる。<br>これからの<strong>18時間</strong>で、6つの選択をする。<br><em>選択は、すべて考古学とプリニウスの手紙にもとづく。</em>"
+       data-en="<strong>October 24, A.D. 79</strong>, 1 p.m. You are a citizen of the port city of Pompeii. From the peak of <strong>Mount Vesuvius</strong>, a dark column rises and mushrooms. Soon pumice begins to fall like rain.<br>Over the next <strong>18 hours</strong>, you will make six choices.<br><em>Every option is grounded in archaeology and Pliny the Younger's letters.</em>">
+      <strong>79年10月24日</strong>、午後1時。あなたは港町ポンペイの市民。<strong>ヴェスヴィオ山</strong>の頂きから、もくもくと黒い柱が立ちのぼる。やがて軽石が雨のように降りはじめる。<br>これからの<strong>18時間</strong>で、6つの選択をする。<br><em>選択は、すべて考古学とプリニウスの手紙にもとづく。</em>
+    </p>
+    <button class="t-btn" id="startBtn" data-ja="はじめる" data-en="BEGIN">はじめる</button>
+    <div class="t-foot" data-ja="人口 約12,000人 / 死者 約2,000人<br>3分の史実体験 · Pinda Lab"
+         data-en="Population ~12,000 / Deaths ~2,000<br>A 3-minute historical re-enactment · Pinda Lab">
+      人口 約12,000人 / 死者 約2,000人<br>3分の史実体験 · Pinda Lab
+    </div>
+  </div>
+
+  <!-- ROUND -->
+  <div class="scene" id="round">
+    <div class="r-time" id="rTime">—</div>
+    <div class="r-narration" id="rNarration"></div>
+    <div class="r-choices" id="rChoices"></div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="scene" id="feedback">
+    <div class="fb-icon" id="fbIcon">⌛</div>
+    <div class="fb-result" id="fbResult"></div>
+    <div class="fb-text" id="fbText"></div>
+    <button class="fb-cont" id="fbCont" data-ja="つづく ▸" data-en="CONTINUE ▸">つづく ▸</button>
+  </div>
+
+  <!-- ENDING -->
+  <div class="scene" id="ending">
+    <div class="e-wrap">
+      <div class="e-icon" id="eIcon">—</div>
+      <h2 class="e-title" id="eTitle">—</h2>
+      <div class="e-sub" id="eSub">—</div>
+      <div class="e-stars" id="eStars">—</div>
+      <div class="e-body" id="eBody"></div>
+      <div class="e-quote" id="eQuote"></div>
+      <button class="e-btn" id="eRetry" data-ja="もういちど" data-en="TRY AGAIN">もういちど</button>
+      <button class="e-btn" id="eHub" data-ja="ハブへ" data-en="HUB">ハブへ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+//===== language =====//
+let lang = (navigator.language||"").toLowerCase().startsWith("ja") ? "ja" : "ja";
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-ja]").forEach(el=>{
+    const v = el.getAttribute("data-"+lang);
+    if(v!=null) el.innerHTML = v;
+  });
+  document.querySelectorAll("#lang button").forEach(b=>{
+    b.classList.toggle("on", b.dataset.lang===lang);
+  });
+}
+document.querySelectorAll("#lang button").forEach(b=>{
+  b.addEventListener("click",()=>{
+    lang = b.dataset.lang;
+    applyLang();
+    if(state.scene==="round") renderRound();
+    if(state.scene==="feedback") renderFeedback();
+    if(state.scene==="ending") renderEnding();
+  });
+});
+
+//===== rounds — historically grounded =====//
+const ROUNDS = [
+  {
+    time:{ja:"午後 1:00 · 噴火開始", en:"1:00 PM · ERUPTION BEGINS"},
+    sky:"h1",
+    fall:{count:0},
+    narr:{
+      ja:"小さな地震が <strong>三度</strong> 続いた朝。庭のオリーブ油の壷に波紋が立つ。あなたは家のアトリウムに立ち、北の空を見あげる。<strong>ヴェスヴィオ</strong>の頂から、<strong>松のような形</strong>の黒い柱が、太陽を覆うほど高く立ちのぼっている。プリニウス少年が湾の対岸から見ているのと同じ、その柱だ。<br>通りでは、人々が立ちすくんでいる。どうする？",
+      en:"This morning, three small tremors. Ripples in the olive-oil jar. You stand in your atrium and look north. From the peak of <strong>Vesuvius</strong>, a black column shaped like <strong>an umbrella pine</strong> rises so high it eclipses the sun — the same column the boy Pliny watches from across the bay. <br>In the street, neighbors stand frozen. What do you do?"
+    },
+    choices:[
+      {
+        label:{ja:"ウルカヌス神殿へ駆ける。怒りを鎮める供物を",
+               en:"Run to the Temple of Vulcan with offerings"},
+        score:0,
+        result:{ja:"loss",en:"loss"},
+        feedback:{
+          icon:"🔥",
+          title:{ja:"鎮まらなかった",en:"THE GOD DID NOT LISTEN"},
+          text:{ja:"今日は <strong>10月23日</strong>——皮肉にも、火と鍛冶の神 <strong>ウルカヌス</strong> の祭日 (Vulcanalia) の翌日だった。神殿の前で あなたは 同じことを 思いついた多くの 市民と 出会う。供物を 捧げる時間に、軽石は 上空 33km で すでに 動きはじめている。<em>1時間が、無駄になった。</em>",
+                 en:"It is <strong>October 23</strong> — ironically the day after <strong>Vulcanalia</strong>, the festival of the god of fire and the forge. At the temple you meet many citizens with the same idea. While you make offerings, the pumice is already moving 33 km up in the column. <em>An hour, lost.</em>"}
+        }
+      },
+      {
+        label:{ja:"家へ戻り、家族と財産を 集める",
+               en:"Go home, gather family and valuables"},
+        score:1,
+        result:{ja:"ok",en:"ok"},
+        feedback:{
+          icon:"📜",
+          title:{ja:"判断は妥当——だが時間との戦い",en:"REASONABLE — BUT TIME IS SHORT"},
+          text:{ja:"あなたは家族を 集める。<strong>金貨の入った巾着</strong>、家の鍵、夫人の宝石箱。<em>玄関の犬</em>「ケルベルス」を つなぎ直す。多くのポンペイ人が、まさにこの瞬間に同じことを していた。<br>ただし、<strong>「うちの中なら安全」</strong>と思った人々が、のちに屋根の下敷きとなる。あなたは 早めに 出るべきだ。",
+                 en:"You gather your family — a purse of <strong>gold coins</strong>, the house key, your wife's jewel box. You re-tie <em>Cerberus</em>, the dog at the door. Many Pompeians did exactly this. <br>But those who thought <strong>'home is safest'</strong> would later be crushed under collapsing roofs. You must leave soon."}
+        }
+      },
+      {
+        label:{ja:"今すぐ 街道を 南へ。スタビアエへ歩く",
+               en:"Leave at once. Walk south toward Stabiae"},
+        score:2,
+        result:{ja:"good",en:"good"},
+        feedback:{
+          icon:"🚪",
+          title:{ja:"早い決断は、命を救う",en:"EARLY DECISION SAVES LIVES"},
+          text:{ja:"<strong>軽石の雨が始まる前に動く</strong>——これが ポンペイで 助かった人々に 共通する。発掘された 約 <strong>1,150体</strong> の遺体は、ほぼ全員が <strong>動かなかった</strong> 人だった。市の総人口 12,000のうち 約 10,000は 早めに 逃げて 助かった。<br><em>ヘルラクラネウムの方が ずっと 山に 近いが、早く 動いた人々は そちらでも 助かった。</em>",
+                 en:"<strong>Move before the pumice begins</strong> — this is what the survivors had in common. Of the <strong>~1,150 bodies</strong> excavated, nearly all belonged to those who <strong>did not move</strong>. About 10,000 of Pompeii's 12,000 escaped early. <br><em>Herculaneum was closer to the mountain, but those who left early survived there too.</em>"}
+        }
+      }
+    ]
+  },
+  {
+    time:{ja:"午後 2:30 · 軽石の雨", en:"2:30 PM · LAPILLI FALL"},
+    sky:"h2",
+    fall:{count:60, color:"#d8c8a8", size:[2,4]},
+    narr:{
+      ja:"空から <strong>軽石</strong> が降ってきた。乾いた小石、ある物は人差し指ほど。屋根に当たって <em>カラカラ</em> と鳴る。一部は熱を持ち、皮膚に当たると痛い。北の風が 強く、ポンペイの 真上に ヴェスヴィオの 雲が 流れている (運悪く、ヘルラクラネウムは 風下から はずれた)。<br>道は 軽石で 滑りやすい。あなたは どうする？",
+      en:"From the sky, <strong>pumice</strong> begins to fall — dry stones, some the size of a finger. They clatter on roof tiles. Some are still warm and sting bare skin. The north wind blows steadily; Vesuvius's cloud has set on Pompeii itself (unluckily — Herculaneum lies out of the prevailing fall). <br>The roads are slippery with pumice. What now?"
+    },
+    choices:[
+      {
+        label:{ja:"頭に <strong>枕を縛りつけて</strong> 街道を急ぐ",
+               en:"Tie a <strong>pillow to your head</strong> and hurry on the road"},
+        score:2,
+        result:{ja:"good",en:"good"},
+        feedback:{
+          icon:"🛏",
+          title:{ja:"プリニウスが 書き残した 知恵",en:"AS PLINY HIMSELF DESCRIBED"},
+          text:{ja:"プリニウス少年は 手紙の中で こう書いた——<strong>「人々は 枕を 頭に縛りつけ、布で覆って 走った」</strong>。これは ばかげた絵では ない——軽石の 平均は 拳大、最大は 人の頭ほど。直撃すれば 致命的だ。<br>枕は あなたの 頭蓋骨を救う。あなたは 軽石が 5cm 積もった 街道を、一歩一歩 進む。",
+                 en:"In his letter, the boy Pliny wrote: <strong>'They tied pillows on their heads with cloths, and so ran.'</strong> Not a comic image — pumice averaged the size of a fist, some as large as a human head. A direct hit was lethal. <br>The pillow saves your skull. You press south through pumice that already lies 5 cm deep on the road."}
+        }
+      },
+      {
+        label:{ja:"自宅に戻り、地下の 貯蔵室に 隠れる",
+               en:"Go home and hide in the cellar"},
+        score:0,
+        result:{ja:"loss",en:"loss"},
+        feedback:{
+          icon:"🪦",
+          title:{ja:"地下は逃げ場が ない",en:"THE CELLAR HAS NO EXIT"},
+          text:{ja:"<strong>大学の浴場</strong>(Terme Suburbane)、<strong>ファウヌスの家</strong>、<strong>パン屋の パン窯</strong> の 周辺で、考古学者は 数十の 遺体を発見した。多くは 地下で うずくまり、布で 顔を 覆っていた。<em>ポンペイで 死んだ 1,150人の うち、3分の 2 は 屋内 で 発見された。</em><br>火砕流の 熱風 (250°C以上) は、地下に 流れ込む。",
+                 en:"Around the <strong>Suburban Baths</strong>, the <strong>House of the Faun</strong>, and the <strong>baker's oven</strong>, archaeologists found dozens of victims. Many crouched in cellars, cloths over faces. <em>Of the 1,150 Pompeii dead, two-thirds were found indoors.</em><br>The pyroclastic surge — over 250°C — flowed into cellars."}
+        }
+      },
+      {
+        label:{ja:"船で 海から 逃げる。マリーナ門へ走る",
+               en:"Flee by sea — run to the Marina Gate"},
+        score:1,
+        result:{ja:"ok",en:"ok"},
+        feedback:{
+          icon:"⚓",
+          title:{ja:"海も、安全とは 限らない",en:"THE SEA IS NOT SAFE EITHER"},
+          text:{ja:"プリニウス少年の伯父——<strong>大プリニウス</strong>、海軍司令官——は、ミセヌムから ガレー船を出して 救助に 向かった。だが 風と 軽石の波で 桟橋に 近づけず、<strong>スタビアエ</strong>に 上陸する。「<em>運命は、勇者を 助ける!</em>」と 彼は叫んだ——が、翌朝 そこで 死ぬ。<br>あなたは 港に たどり着くが、船は 出ない。だが まだ 道は 開いている。",
+                 en:"The boy Pliny's uncle — <strong>Pliny the Elder</strong>, Roman naval commander — sailed galleys from Misenum to rescue. But wind and pumice-waves blocked the docks; he landed at <strong>Stabiae</strong> instead. <em>'Fortune favors the bold!'</em> he shouted — and died there at dawn. <br>You reach the port; no ships are leaving. But the road is still open."}
+        }
+      }
+    ]
+  },
+  {
+    time:{ja:"午後 5:00 · 屋根が 軋む", en:"5:00 PM · ROOFS GROAN"},
+    sky:"h3",
+    fall:{count:120, color:"#b8a88a", size:[2,5]},
+    narr:{
+      ja:"昼なのに、<strong>夜のように暗い</strong>。空が 完全に 軽石の 雲で 覆われた。屋根の 上に 軽石が <strong>30〜40cm</strong> 積もり、家の 梁が <em>ミシッ、ミシッ</em> と 鳴る。隣の家の 屋根が、たった今、抜けた。<br>子供が 泣いている。あなたの 頭の上の 屋根は、まだ 持っているが——",
+      en:"Though midday, it is <strong>dark as night</strong>. The sky is sealed by pumice cloud. Roofs are buried under <strong>30-40 cm</strong> of pumice; the house beams <em>creak and groan</em>. The neighbor's roof just collapsed. <br>A child is crying. Your roof, for now, is holding — but —"
+    },
+    choices:[
+      {
+        label:{ja:"屋根に登り、軽石を かきおろす",
+               en:"Climb to the roof and shovel pumice off"},
+        score:1,
+        result:{ja:"ok",en:"ok"},
+        feedback:{
+          icon:"🪜",
+          title:{ja:"短期的には 正しい",en:"SHORT-TERM CORRECT"},
+          text:{ja:"屋根に 上ると、軽石は 重い。1m³ で 約 600kg、雪より はるかに 重い。あなたは 必死で かき おとし、隣の 屋根が 折れる音を 聞く。<br>これで 数時間は 持つ。だが <strong>暗闇で 軽石は 降りつづける</strong>——あなたは いずれ 動く必要が ある。",
+                 en:"On the roof, the pumice is heavy. 600 kg per cubic meter — far heavier than snow. You scrape frantically, hearing the neighbor's roof split. <br>This buys a few hours. But <strong>the pumice keeps falling in the dark</strong> — sooner or later you must move."}
+        }
+      },
+      {
+        label:{ja:"急いで 家から 出る。<strong>群衆と一緒に</strong> 街道へ",
+               en:"Get out of the house. Join the <strong>crowd</strong> on the road"},
+        score:2,
+        result:{ja:"good",en:"good"},
+        feedback:{
+          icon:"🏃",
+          title:{ja:"群衆は、命綱に なる",en:"THE CROWD IS A LIFELINE"},
+          text:{ja:"暗闇の中、あなたは <strong>ランプ</strong> と <strong>松明</strong> の 列に 加わる。ポルチェロ門 (Porta Ercolano) を抜け、ヘルラクラネウム街道。<em>家族で 手を つなぎ、紐で つながれて</em> いる人もいる。プリニウス少年は こう書いた——<strong>「子供の 泣き声、男の 叫び、神に 救いを 求める者、自分が もう 死んだと 信じる者。」</strong>",
+                 en:"In the dark you join a stream of <strong>lamps</strong> and <strong>torches</strong>. Through the Porta Ercolano, onto the road. <em>Families hold hands, some are tied together with rope.</em> Pliny wrote: <strong>'The shrieks of children, the cries of men, voices calling on the gods, others believing the gods themselves were dying.'</strong>"}
+        }
+      },
+      {
+        label:{ja:"パン屋の 窯のそばで 火を 守る",
+               en:"Stay by the baker's oven for warmth"},
+        score:0,
+        result:{ja:"loss",en:"loss"},
+        feedback:{
+          icon:"🍞",
+          title:{ja:"<strong>81個のパン</strong>と一緒に 残る",en:"YOU STAY WITH THE 81 LOAVES"},
+          text:{ja:"考古学者は <strong>モデストゥスの パン屋</strong> で <strong>81個の 焼けた パン</strong> を 発見した——彼が 朝 焼いて、店を 開けた まま 出ていく 直前のもの。窯の そばに 4体の 遺体。<br>パン屋は ポンペイで 7軒。すべて <strong>朝のうちに 全員が 出ていった</strong> 一軒以外、全店で 死者が 見つかった。<em>パン窯は、安全な 場所では なかった。</em>",
+                 en:"At <strong>Modestus's bakery</strong>, archaeologists found <strong>81 carbonized loaves</strong> — baked that morning, the shop left open as he stepped out. Four bodies near the oven. <br>Pompeii had seven bakeries. In all but one — where everyone left early — bodies were found near the oven. <em>The hearth was no haven.</em>"}
+        }
+      }
+    ]
+  },
+  {
+    time:{ja:"午後 10:00 · 完全な 闇", en:"10:00 PM · TOTAL DARK"},
+    sky:"h4",
+    fall:{count:200, color:"#807060", size:[1,4]},
+    narr:{
+      ja:"<strong>松明も、油も 尽きた。</strong> ヴェスヴィオの 噴煙の 柱が 一度 崩れ、また 立ちあがる。空気は 硫黄と 灰の 匂い。地面の 軽石は すでに <strong>1メートル</strong> 以上。<br>遠くから <em>地鳴り</em> が 聞こえる。北のヘルラクラネウムの方角から、赤い光が 見える——",
+      en:"<strong>Torches and oil are gone.</strong> Vesuvius's column has collapsed once and risen again. Air smells of sulphur and ash. Pumice on the ground is now <strong>over a meter</strong> deep. <br>A low rumble from the distance. To the north, toward Herculaneum — a red glow —"
+    },
+    choices:[
+      {
+        label:{ja:"街道を <strong>南</strong> へ、スタビアエへ",
+               en:"South on the road, toward Stabiae"},
+        score:2,
+        result:{ja:"good",en:"good"},
+        feedback:{
+          icon:"🌒",
+          title:{ja:"風下を 出る",en:"OUT OF THE FALL ZONE"},
+          text:{ja:"<strong>南へ動くこと</strong>——これが、火砕流から 命を 救う 唯一の 道。スタビアエは ヴェスヴィオから <strong>16km</strong>。風と 火砕流の 主流は、北東から 南西。あなたは 街道を 進み、軽石が <em>足首から ふくらはぎへ</em> と深くなる。それでも 進む。<br><strong>大プリニウスも この 道</strong> を 来た——救助 に。",
+                 en:"<strong>Go south</strong> — the only path away from the pyroclastic flow. Stabiae is <strong>16 km</strong> from Vesuvius. Wind and main surges run NE-to-SW. You push through pumice rising from <em>ankle to calf</em>. <br><strong>Pliny the Elder took this very road</strong> — to rescue."}
+        }
+      },
+      {
+        label:{ja:"墓地の 大理石の <strong>石棺の中に</strong> 隠れる",
+               en:"Hide inside a marble <strong>sarcophagus</strong> in the cemetery"},
+        score:0,
+        result:{ja:"loss",en:"loss"},
+        feedback:{
+          icon:"⚱",
+          title:{ja:"あなたは 墓に 入った",en:"YOU ENTERED THE TOMB"},
+          text:{ja:"<strong>ノケラ門 (Porta Nocera) の 墓地</strong> で、考古学者は 多くの 遺体を 発見した——墓の 内部、墓と 墓の あいだ、石棺の 上で うずくまった姿。<em>火砕流は 大理石を 通り抜ける。</em> 翌朝 06:30、温度 250°C を超える 熱風が 墓地を 飲みこむ。あなたの 体液は 沸騰し、骨は 残る。",
+                 en:"At the <strong>Porta Nocera necropolis</strong>, archaeologists found many bodies — inside tombs, between them, curled atop sarcophagi. <em>The flow goes through marble.</em> At 6:30 AM, heat exceeding 250°C rolls over the graveyard. Body fluids boil instantly; only bones remain."}
+        }
+      },
+      {
+        label:{ja:"船を 待つ。海岸の 倉庫で 朝まで",
+               en:"Wait for ships at the seaside boathouses"},
+        score:0,
+        result:{ja:"loss",en:"loss"},
+        feedback:{
+          icon:"🌊",
+          title:{ja:"これは ヘルラクラネウムの 死。<strong>320体</strong>",en:"THIS IS THE HERCULANEUM DEATH. <strong>320 BODIES</strong>"},
+          text:{ja:"<strong>ヘルラクラネウム</strong>(より 山に近い)の 海岸で、12の 倉庫 (fornici) の 中から <strong>約 320体</strong> の 遺体が 発見された。1980年代の 発掘——人々は 船を 待っていたが、船は来なかった。火砕流は 翌朝 01:00、ヘルラクラネウムを <strong>500°C</strong> の熱風で 一瞬で 包んだ。<br>頭蓋骨が <em>内側から 爆発</em> していた。",
+                 en:"At <strong>Herculaneum</strong> (closer to the mountain), in twelve seaside boathouses (<em>fornici</em>), about <strong>320 bodies</strong> were found in 1980s excavations. They waited for boats that never came. At 1 AM, a 500°C surge engulfed Herculaneum in seconds. <br>Skulls had <em>exploded from within</em> from boiling brain matter."}
+        }
+      }
+    ]
+  },
+  {
+    time:{ja:"午前 1:00 · 北の 火", en:"1:00 AM · FIRE TO THE NORTH"},
+    sky:"h5",
+    fall:{count:280, color:"#665a4c", size:[1,3]},
+    narr:{
+      ja:"<strong>地獄の 雷。</strong> 北の 空が 赤い。プリニウス少年は ミセヌムから 同じ光を 見ている。今、わかった——あれは <strong>火砕流</strong>(pyroclastic surge)、ヘルラクラネウムを 一瞬で 滅ぼした 熱い 雲。<br>地震は 続き、海は 異常に <em>引いた</em>。あなたは 動いている。だが——時間との 戦い。",
+      en:"<strong>Hellish lightning.</strong> The northern sky is red. The boy Pliny watches the same glow from Misenum. Now you understand — those are <strong>pyroclastic surges</strong>, the hot clouds that just devoured Herculaneum. <br>Earthquakes continue. The sea has <em>drawn back</em> from the shore. You move — racing time."
+    },
+    choices:[
+      {
+        label:{ja:"街道を 走る。スタビアエへ あと <strong>10km</strong>",
+               en:"Run on the road. Stabiae is <strong>10 km</strong> on"},
+        score:2,
+        result:{ja:"good",en:"good"},
+        feedback:{
+          icon:"💨",
+          title:{ja:"火砕流より 速く 走れ",en:"OUTRUN THE SURGE"},
+          text:{ja:"火砕流の 速度は 時速 <strong>100km</strong> を 超える——人間が 走る速度では ない。だが、火砕流は <em>何度も</em> 来る。各 surge の 間に <strong>30〜90分</strong> の 隙間が ある。あなたは その 隙間を 縫って 走る。<br>軽石の 雨は、いつのまにか <em>細かい灰</em> に 変わっている——もっと 不気味な サイン。",
+                 en:"A surge moves at over <strong>100 km/h</strong> — no human can outrun it. But surges come in <em>waves</em>, with <strong>30-90 minutes</strong> between. You sprint in the gap. <br>The pumice rain has thinned into <em>fine ash</em> — a quieter, more sinister sign."}
+        }
+      },
+      {
+        label:{ja:"高台へ 登る。ヴェスヴィオが よく 見える 丘へ",
+               en:"Climb to high ground for a view of Vesuvius"},
+        score:0,
+        result:{ja:"loss",en:"loss"},
+        feedback:{
+          icon:"🌋",
+          title:{ja:"<strong>大プリニウス</strong> と 同じ 道",en:"THE PATH OF PLINY THE ELDER"},
+          text:{ja:"高台は <strong>火砕流の 通り道</strong>。火砕流は 重力で 山を 下る——高い場所ほど 早く 来る。<br>プリニウス少年の 伯父は スタビアエで 海岸に 出て、観察しようとした。仲間は 「お腹を つけて 寝なさい」と 助言したが、彼は 立っていた。<em>朝、彼は 倒れているのが 見つかった。</em>外傷は なく、医者は <strong>硫黄ガス</strong> による 窒息死と 診断した(57歳)。",
+                 en:"High ground is in the <strong>path of the surge</strong>. Surges flow downhill by gravity — high points are hit first. <br>Pliny the Elder went down to the Stabiae shore to observe. His companions told him to lie flat. He stood. <em>By morning, he was found dead.</em> No wounds. His friends believed it was <strong>sulphur gas</strong> (he was 57)."}
+        }
+      },
+      {
+        label:{ja:"街道脇の <strong>農家の井戸</strong> に 隠れる",
+               en:"Hide in <strong>a farmhouse well</strong> by the road"},
+        score:1,
+        result:{ja:"ok",en:"ok"},
+        feedback:{
+          icon:"🏚",
+          title:{ja:"運が 良ければ——",en:"WITH LUCK —"},
+          text:{ja:"井戸の中は 涼しいが、<strong>火砕流の 熱風は 上から</strong> 入る。火砕流が 通り過ぎる 数分間 ——250°C の 空気が 上を 流れる——あなたが 息を 止めれば、生き残れる かもしれない。<br><em>これは 賭けだ。</em>火砕流の 強さは、ポンペイの 場所によって 違う——ノラ門 周辺では <strong>軽い</strong>、ヘルクラネウム門 周辺では <strong>致死的</strong>。",
+                 en:"The well is cool, but <strong>the surge enters from above</strong>. For the few minutes it passes — 250°C air streaming overhead — if you can hold your breath, you may live. <br><em>It is a gamble.</em> The surge varied across Pompeii — lighter near Porta Nola, lethal near Porta Ercolano."}
+        }
+      }
+    ]
+  },
+  {
+    time:{ja:"午前 6:30 · 最後の サージ", en:"6:30 AM · THE FINAL SURGE"},
+    sky:"h6",
+    fall:{count:380, color:"#5a4a3a", size:[1,2]},
+    narr:{
+      ja:"<strong>夜が 明けない 朝。</strong> 北東から、まばゆい 雲が 降りてくる——森の 木々を なぎ倒し、<em>音もなく</em> 街道を 飲みこむ。これが <strong>第6サージ</strong>、ポンペイを 完全に 葬る 最後の 火砕流。<br>あなたの 18時間は、もうすぐ 終わる。最後の 呼吸を、誰の ために 使う？",
+      en:"<strong>The morning that does not come.</strong> From the northeast, a dazzling cloud descends — flattening trees, <em>silently</em> swallowing the road. This is <strong>Surge 6</strong>, the final pyroclastic flow that buries Pompeii entirely. <br>Your 18 hours are almost over. Whom do you spend your last breath for?"
+    },
+    choices:[
+      {
+        label:{ja:"逃げる 群衆に 「<strong>身を 低くせよ</strong>」と 叫ぶ",
+               en:"Shout to the crowd: <strong>'Lie flat!'</strong>"},
+        score:1,
+        result:{ja:"ok",en:"ok"},
+        feedback:{
+          icon:"📢",
+          title:{ja:"ポンペイで 最も 多く 助けた 言葉",en:"THE WORDS THAT SAVED MOST"},
+          text:{ja:"火砕流の 熱風は <strong>地表近く で 弱い</strong>——倒れた人 は、立っている人より 助かる 確率が 高い。プリニウス少年も これを 観察した。<em>「私は 母に 言った——逃げる 力 が ある間に 逃げてください、と。」</em><br>あなたの 声で、何人かが 伏せる。あなたも 伏せる。",
+                 en:"A pyroclastic surge is <strong>weakest near the ground</strong> — those lying flat survive more often than those upright. Pliny noted this too. <em>'I told my mother — escape while you can.'</em> <br>At your shout, several drop flat. You drop with them."}
+        }
+      },
+      {
+        label:{ja:"家族を 抱きしめる。家族と 一緒に。",
+               en:"Embrace your family. Together."},
+        score:1,
+        result:{ja:"ok",en:"ok"},
+        feedback:{
+          icon:"💞",
+          title:{ja:"考古学者が 知っている 抱擁",en:"AN EMBRACE THE ARCHAEOLOGIST KNOWS"},
+          text:{ja:"<strong>ジュリオ・ポリビオの 家</strong> で、12人の 遺体が 抱き合って 発見された——大人と 子供、犬。<strong>クザマヌの 庭</strong> では、母と 子供と 老人、計13人。<em>カチェティ家</em> では 鎖を 巻いた犬。<br>2,000年後、ジュゼッペ・フィオレッリ が <strong>石膏を 流す</strong>方法を 発明し、彼らの 最後の 姿を 永遠に 残した。あなたも、その 一人 に なる。",
+                 en:"At the <strong>House of Julius Polybius</strong>, twelve bodies were found embracing — adults, children, a dog. At the <strong>Garden of the Fugitives</strong>, thirteen — mother, children, old men. At the <em>Cacetti house</em>, a dog still on its chain. <br>Two thousand years later, Giuseppe Fiorelli invented <strong>plaster casting</strong> to preserve their final forms. You become one of them."}
+        }
+      },
+      {
+        label:{ja:"<strong>布を 濡らして 顔に</strong> 当て、走り続ける",
+               en:"<strong>Wet a cloth, cover your face</strong>, keep running"},
+        score:2,
+        result:{ja:"good",en:"good"},
+        feedback:{
+          icon:"💧",
+          title:{ja:"灰は 肺を 殺す",en:"ASH KILLS THE LUNGS"},
+          text:{ja:"火砕流の 灰は <strong>ガラスのような 微細粒子</strong>。吸い込むと、肺の中で 固まり、窒息させる。濡れた 布は、それを 防ぐ。<br>あなたは 街道を 走り続ける。スタビアエまで <strong>あと2km</strong>。火砕流は 遅れて くる。あなたは——<em>生き延びる かもしれない。</em>",
+                 en:"Pyroclastic ash is <strong>glass-fine particles</strong>. Inhaled, they harden in the lungs and suffocate. A wet cloth filters them. <br>You keep running. <strong>2 km</strong> to Stabiae. The surge arrives a few minutes late. You — <em>may yet live.</em>"}
+        }
+      }
+    ]
+  }
+];
+
+//===== state =====//
+const state = {
+  scene:"title",
+  round:0,
+  score:0,
+  history:[]
+};
+
+//===== scene control =====//
+function showScene(id){
+  document.querySelectorAll(".scene").forEach(s=>s.classList.remove("on"));
+  document.getElementById(id).classList.add("on");
+  state.scene = id;
+}
+
+//===== sky / fall control =====//
+const fallEl = document.getElementById("fall");
+const skyEl = document.getElementById("sky");
+const ashColumn = document.getElementById("ashColumn");
+const ashTop = document.getElementById("ashTop");
+const crater = document.getElementById("crater");
+const windowsEl = document.getElementById("windows");
+
+function updateAtmosphere(round){
+  const r = ROUNDS[round];
+  // sky class
+  skyEl.className = "";
+  skyEl.classList.add(r.sky);
+  // ash column reveal
+  const colOpacity = Math.min(1, round * 0.18);
+  ashColumn.setAttribute("opacity", colOpacity);
+  ashTop.setAttribute("opacity", colOpacity * 0.9);
+  ashTop.setAttribute("ry", 50 + round * 14);
+  ashColumn.setAttribute("ry", 80 + round * 18);
+  // crater glow
+  crater.setAttribute("opacity", round >= 4 ? Math.min(1, (round-3)*0.4) : 0);
+  // windows fade out
+  windowsEl.style.opacity = Math.max(0, 1 - round*0.22);
+  // fall
+  generateFall(r.fall);
+}
+
+function generateFall(cfg){
+  fallEl.innerHTML = "";
+  if(!cfg || !cfg.count) return;
+  const W = window.innerWidth;
+  for(let i=0;i<cfg.count;i++){
+    const f = document.createElement("div");
+    f.className = "flake";
+    const sz = (cfg.size?[cfg.size[0],cfg.size[1]]:[1,3]);
+    const s = sz[0] + Math.random()*(sz[1]-sz[0]);
+    const dur = 1.4 + Math.random()*2.4;
+    const delay = -Math.random()*dur;
+    const opacity = 0.4 + Math.random()*0.55;
+    f.style.left = (Math.random()*W)+"px";
+    f.style.width = s+"px";
+    f.style.height = s+"px";
+    f.style.background = cfg.color || "#d8c8a8";
+    f.style.opacity = opacity;
+    f.style.animationDuration = dur+"s";
+    f.style.animationDelay = delay+"s";
+    fallEl.appendChild(f);
+  }
+}
+
+//===== round rendering =====//
+function renderRound(){
+  const r = ROUNDS[state.round];
+  document.getElementById("rTime").textContent = r.time[lang];
+  document.getElementById("rNarration").innerHTML = r.narr[lang];
+  const choicesEl = document.getElementById("rChoices");
+  choicesEl.innerHTML = "";
+  r.choices.forEach((c,i)=>{
+    const btn = document.createElement("button");
+    btn.className = "r-choice";
+    btn.innerHTML = '<span class="arrow">▸</span>'+c.label[lang];
+    btn.addEventListener("click",()=>chose(i));
+    choicesEl.appendChild(btn);
+  });
+}
+
+let pendingChoice = null;
+
+function chose(idx){
+  const r = ROUNDS[state.round];
+  const c = r.choices[idx];
+  state.score += c.score;
+  state.history.push({round:state.round, choice:idx, score:c.score});
+  pendingChoice = c;
+  renderFeedback();
+  showScene("feedback");
+}
+
+function renderFeedback(){
+  const c = pendingChoice;
+  if(!c) return;
+  document.getElementById("fbIcon").textContent = c.feedback.icon;
+  document.getElementById("fbResult").textContent = c.feedback.title[lang];
+  document.getElementById("fbText").innerHTML = c.feedback.text[lang];
+  document.getElementById("fbCont").textContent = lang==="ja"?"つづく ▸":"CONTINUE ▸";
+}
+
+document.getElementById("fbCont").addEventListener("click",()=>{
+  state.round++;
+  if(state.round >= ROUNDS.length){
+    renderEnding();
+    showScene("ending");
+  } else {
+    updateAtmosphere(state.round);
+    renderRound();
+    showScene("round");
+  }
+});
+
+//===== endings =====//
+const ENDINGS = {
+  // 0-3: catastrophic
+  cast:{
+    icon:"🪨",
+    title:{ja:"灰の 中に",en:"INTO THE ASH"},
+    sub:{ja:"ANNO DOMINI MMXXII — 1,943年後",en:"ANNO DOMINI MMXXII — 1,943 years later"},
+    body:{
+      ja:"ヴェスヴィオは <strong>4日間</strong> 噴火を 続け、ポンペイは <strong>4〜6m</strong> の 軽石と 灰の下に 消えた。1,650年間、誰も 街の 名前すら 思い出さなかった——<br>1748年、サン・カルロ三世の 命で 発掘が 始まる。100年後、<strong>ジュゼッペ・フィオレッリ</strong> が 灰の中に <em>人形の空洞</em> を 発見する。死体は 腐ったが、灰は 形を 残していた。彼は その 空洞に 石膏を 流し込んだ。<br>あなたの 体は——<strong>石膏の中で よみがえる</strong>。指の しわ、最後の 表情、抱きしめた 手。考古学者は あなたに 番号を 与える。<em>ポンペイは あなたを 永遠に 保存する。</em>",
+      en:"Vesuvius erupted for <strong>four days</strong>; Pompeii vanished under <strong>4-6 meters</strong> of pumice and ash. For 1,650 years no one even remembered the city's name —<br>In 1748, Charles III ordered excavations. A century later, <strong>Giuseppe Fiorelli</strong> noticed <em>human-shaped voids</em> in the ash: bodies had decayed, but the ash kept their forms. He poured plaster into the voids. <br>Your body — <strong>resurrected in plaster</strong>. The wrinkles in your fingers, your last expression, the hand you held. The archaeologist assigns you a number. <em>Pompeii preserves you forever.</em>"
+    },
+    quote:{
+      ja:"「私は 自分が 死ぬのだと 信じた——いや、世界が 私と ともに 死ぬのだと。」<span class='cite'>— プリニウス少年、ミセヌムにて、77年後の 手紙</span>",
+      en:"\"I believed I was perishing with the world, and the world with me.\"<span class='cite'>— Pliny the Younger, Misenum, in a letter 27 years later</span>"
+    }
+  },
+  // 4-7: middling
+  stabiae:{
+    icon:"🌅",
+    title:{ja:"スタビアエまで",en:"AS FAR AS STABIAE"},
+    sub:{ja:"79年10月25日 朝",en:"October 25, A.D. 79 — morning"},
+    body:{
+      ja:"あなたは スタビアエに 着いた。海から 約 16km、山から 風が 弱まる場所。だが——<strong>大プリニウス</strong> が 死んだ 同じ 浜辺だ。火砕流は 弱まりながらも スタビアエまで 届き、灰は 60cm 積もった。<br>あなたは 同行者を 失ったかも しれない。それでも、あなたは <strong>生きている</strong>。日が 昇り、灰の 大地に 歩き出す。海は <em>不思議な ほどに</em> 静かだ。",
+      en:"You reach Stabiae — about 16 km from Vesuvius, where the winds slacken. But — this is the very beach where <strong>Pliny the Elder</strong> died. The surge reached Stabiae, weakened, and dropped 60 cm of ash. <br>You may have lost companions. But you are <strong>alive</strong>. Dawn rises. You walk out onto an ash-covered earth. The sea is <em>strangely</em> calm."
+    },
+    quote:{
+      ja:"「私たちは その夜、何度も 灰を 払いのけた。さもなければ、覆われ、潰されていただろう。」<span class='cite'>— プリニウス少年「タキトゥスへの手紙 VI.20」</span>",
+      en:"\"That night we shook the ash off many times, or we would have been buried and crushed.\"<span class='cite'>— Pliny the Younger, Letters VI.20</span>"
+    }
+  },
+  // 8-12: best
+  misenum:{
+    icon:"⛵",
+    title:{ja:"ミセヌムの 朝",en:"MISENUM, AT DAWN"},
+    sub:{ja:"プリニウス少年と 同じ 場所",en:"Where the boy Pliny stood"},
+    body:{
+      ja:"あなたは 湾を 渡り、ローマ海軍 の 拠点 <strong>ミセヌム</strong> に たどり着く。ここで <strong>17歳の プリニウス少年</strong> が 母と 一緒に 立っている——<em>後に、ポンペイの 物語を 唯一 書き残す 人</em>。彼は あなたを 見て、何かを ノートに 書きとめる。<br>20年後、彼は 歴史家タキトゥスに 2通の 手紙を 書く——<strong>近代 火山学 が 始まる その 文書</strong>。「プリニー式 噴火」 という 用語は、あなたの 18時間 を 観察した 少年の 名前だ。<br><em>あなたは 生き、彼は 書いた。だから、私たちは 知っている。</em>",
+      en:"You cross the bay to <strong>Misenum</strong>, the Roman naval base. Here stands the <strong>17-year-old Pliny the Younger</strong>, beside his mother — <em>the only person who will write Pompeii's story down</em>. He sees you and notes something. <br>Twenty years later he writes two letters to the historian Tacitus — <strong>the documents that begin modern volcanology</strong>. The term \"Plinian eruption\" is named after the boy who watched your 18 hours. <br><em>You lived, and he wrote. That is why we know.</em>"
+    },
+    quote:{
+      ja:"「あなたは これらの 出来事を 後世に 伝えるよう、私に 求めましたね。だから 書きました。あなたが この手紙を 公にする ものは すべて 一つ——それが 起きたこと だからです。」<span class='cite'>— プリニウス少年、約 106年、タキトゥス への 手紙</span>",
+      en:"\"You ask me to put it in writing for posterity. I do — and you may publish it as you wish. The single reason is that it happened.\"<span class='cite'>— Pliny the Younger to Tacitus, c. A.D. 106</span>"
+    }
+  }
+};
+
+function renderEnding(){
+  let key;
+  if(state.score <= 3) key = "cast";
+  else if(state.score <= 7) key = "stabiae";
+  else key = "misenum";
+  const e = ENDINGS[key];
+  document.getElementById("eIcon").textContent = e.icon;
+  document.getElementById("eTitle").textContent = e.title[lang];
+  document.getElementById("eSub").textContent = e.sub[lang];
+  // stars
+  const max = ROUNDS.length * 2;
+  const stars = Math.round((state.score/max) * 5);
+  document.getElementById("eStars").innerHTML =
+    "★".repeat(stars) + "<span style='color:#4a3a20'>" + "★".repeat(5-stars) + "</span>";
+  document.getElementById("eBody").innerHTML = e.body[lang];
+  document.getElementById("eQuote").innerHTML = e.quote[lang];
+  document.getElementById("eRetry").textContent = lang==="ja"?"もういちど":"TRY AGAIN";
+  document.getElementById("eHub").textContent = lang==="ja"?"ハブへ":"HUB";
+
+  // dramatic darkness
+  skyEl.className = "h5";
+  generateFall({count:160, color:"#5a4a3a", size:[1,2]});
+}
+
+document.getElementById("eRetry").addEventListener("click",()=>{
+  state.round = 0;
+  state.score = 0;
+  state.history = [];
+  pendingChoice = null;
+  updateAtmosphere(0);
+  showScene("title");
+});
+
+document.getElementById("eHub").addEventListener("click",()=>{
+  window.location.href = "https://pndshch.github.io/";
+});
+
+document.getElementById("startBtn").addEventListener("click",()=>{
+  state.round = 0;
+  state.score = 0;
+  state.history = [];
+  updateAtmosphere(0);
+  renderRound();
+  showScene("round");
+});
+
+//===== init =====//
+applyLang();
+generateFall({count:0});
+// gentle title-screen fall
+setTimeout(()=>{
+  if(state.scene==="title") generateFall({count:8, color:"#a89880", size:[1,2]});
+},200);
+
+window.addEventListener("resize",()=>{
+  if(state.scene==="round" || state.scene==="ending"){
+    const r = ROUNDS[Math.min(state.round, ROUNDS.length-1)];
+    if(r) generateFall(r.fall);
+  }
+});
+</script>
+</body>
+</html>
